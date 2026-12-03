@@ -1,66 +1,218 @@
-# AutoML LLM Framework
+# 🤖 AutoML-LLM-Framework
 
-## Run locally on Windows
+### Intelligent Automated Machine Learning Framework
 
-Open two PowerShell terminals in the project folder.
+<p align="center">
+  <a href="https://auto-ml-llm-framework.vercel.app/">
+    <img src="https://img.shields.io/badge/🚀_LIVE_PROJECT-Click_Here-success?style=for-the-badge" alt="Live Project"/>
+  </a>
+  <a href="https://github.com/shivasumedha">
+    <img src="https://img.shields.io/badge/GitHub-Profile-black?style=for-the-badge&logo=github" alt="GitHub"/>
+  </a>
+</p>
 
-### Backend
+<p align="center">
+  <b>Automating Machine Learning Workflows with Intelligent Model Development</b>
+</p>
 
-```powershell
-cd C:\Users\shiva\AutoML-LLM-Framework
-venv\Scripts\python.exe -m pip install -r requirements.txt
-if (!(Test-Path backend\.env)) { Copy-Item backend\.env.example backend\.env }
-# Edit backend\.env and set GROQ_API_KEY to your key.
-venv\Scripts\python.exe -m uvicorn backend.main:app --reload --reload-dir backend --port 8000
+---
+
+## 🌐 Live Project
+
+🚀 **Explore the deployed application:**
+
+### 👉 [OPEN AUTOML-LLM-FRAMEWORK](https://auto-ml-llm-framework.vercel.app/)
+
+Experience the project through the live web application.
+
+---
+
+## 📌 Project Overview
+
+AutoML-LLM-Framework is a machine learning project focused on simplifying and automating important stages of the machine learning development process.
+
+The project demonstrates an automated machine learning workflow using an HR Employee Attrition dataset. It focuses on data preprocessing, model development, handling class imbalance, model training, and performance evaluation.
+
+The main goal is to make machine learning workflows more efficient and reduce repetitive manual tasks.
+
+## 🎯 Project Objectives
+
+- Simplify the machine learning development process.
+- Automate important ML workflow stages.
+- Process and prepare structured datasets.
+- Develop machine learning classification models.
+- Handle imbalanced datasets.
+- Evaluate and improve model performance.
+- Explore the integration of AutoML and LLM-based approaches.
+
+## ✨ Key Features
+
+- Automated machine learning workflow.
+- Dataset loading and preprocessing.
+- Employee attrition prediction.
+- Logistic Regression implementation.
+- Class imbalance handling.
+- Model training and testing.
+- F1-score-based model evaluation.
+- Performance comparison.
+- Web-based project deployment.
+
+## 🛠️ Technologies Used
+
+| Category | Technologies |
+|---|---|
+| Programming Language | Python |
+| Machine Learning | Scikit-learn |
+| Data Processing | Pandas, NumPy |
+| Algorithm | Logistic Regression |
+| Data Analysis | Exploratory Data Analysis |
+| Development Tools | VS Code, Jupyter Notebook |
+| Version Control | Git, GitHub |
+| Deployment | Vercel |
+
+## 📊 Dataset Overview
+
+**Dataset:** HR Employee Attrition Dataset
+
+| Dataset Information | Details |
+|---|---|
+| Total Records | 1,470 |
+| Total Features | 35 |
+| Target Variable | Attrition |
+| Problem Type | Binary Classification |
+| Target Classes | Yes / No |
+
+The dataset contains employee information that helps identify patterns and factors associated with employee attrition.
+
+## ⚙️ Project Workflow
+
+The project follows these machine learning development stages:
+
+1. **Dataset Collection:** Load the HR Employee Attrition dataset.
+2. **Data Understanding:** Explore dataset structure, columns, and data types.
+3. **Data Preprocessing:** Prepare the dataset for machine learning.
+4. **Feature Preparation:** Identify relevant input features and target variables.
+5. **Model Development:** Implement Logistic Regression.
+6. **Class Imbalance Handling:** Apply balanced class weights.
+7. **Model Training:** Train the classification model.
+8. **Model Testing:** Evaluate the trained model.
+9. **Performance Evaluation:** Compare results using F1-score.
+10. **Deployment:** Make the project accessible through a web application.
+
+## 🧠 Machine Learning Algorithm
+
+### Logistic Regression
+
+Logistic Regression is a supervised machine learning algorithm used for classification problems.
+
+In this project, Logistic Regression is used to predict employee attrition based on employee-related features.
+
+### Class Imbalance Handling
+
+The project uses balanced class weights to address the imbalance between employee attrition classes.
+
+This helps the model give greater consideration to underrepresented classes during training.
+
+## 📈 Model Performance
+
+The following experiments were conducted during model development:
+
+| Model Experiment | F1-Score |
+|---|---:|
+| Initial Logistic Regression | 0.438 |
+| Balanced Logistic Regression | 0.451 |
+
+**Performance Improvement:** The F1-score increased from 0.438 to 0.451 after applying balanced class weights.
+
+This experiment demonstrates the importance of handling class imbalance in classification problems.
+
+## 🚀 Installation and Setup
+
+Follow these steps to run the project locally.
+
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/shivasumedha/AutoML-LLM-Framework.git
 ```
 
-The Groq key stays on the backend. The chatbot uses Groq's `openai/gpt-oss-120b` model. These commands use the Python executable directly, which avoids stale `uvicorn.exe` launchers. If `venv\Scripts\python.exe` is missing or the venv still points at an old folder, recreate it once with `Remove-Item -Recurse -Force venv` followed by `python -m venv venv`.
+### Step 2: Navigate to the Project Folder
 
-### Frontend
-
-```powershell
-cd C:\Users\shiva\AutoML-LLM-Framework\frontend
-npm install
-npm run dev
+```bash
+cd AutoML-LLM-Framework
 ```
 
-Open the local URL Vite prints (normally `http://localhost:5173`). Upload a CSV on the Dataset page, then use AI Chat to ask questions, request charts, or suggest data cleanup. Chat edits ask for confirmation and save a version that can be restored by asking “undo that”.
+### Step 3: Create a Virtual Environment
 
-The backend initializes a local SQLite database at `backend/automl.sqlite3`. It stores chat sessions and message history, plus each chat's uploaded and edited dataset versions and trained model. A new chat starts with a clean dataset, analysis, and model workspace; returning to an older chat restores its own saved workspace. Chat titles are generated from the first message. The database is local to this installation and is excluded from Git. The profile control is a local workspace label; this project does not currently include user accounts or authentication.
+```bash
+python -m venv venv
+```
 
-Training is a one-time step for the current dataset. After training, the Models page shows the saved model and comparison scores, and Prediction uses that same saved model when you navigate there. The chatbot can also train and activate a selected classifier (such as SVM) when you explicitly ask it to; it will not retrain just because you visit another section. A dataset edit invalidates the saved model because it was fit on the previous data; undoing the edit restores the dataset but you may need to train again for that restored version.
+### Step 4: Activate Virtual Environment
 
-If the frontend cannot reach the backend, create `frontend/.env` with `VITE_API_URL=http://127.0.0.1:8000`, then restart Vite.
+For Windows:
 
-## Deploy the API on Render and the frontend on Vercel
+```bash
+venv\Scripts\activate
+```
 
-The Render Blueprint in `render.yaml` deploys the FastAPI backend on Render's free plan. The app writes SQLite, uploaded datasets, model files, and dataset versions under `/tmp/automl-data`. Render's free filesystem is temporary: these files are erased when the service restarts, redeploys, or spins down after 15 minutes without traffic. This free setup is for demos; it does not retain chat history, datasets, or models reliably. The backend uses one worker because its active chat workspace is held in process memory.
+### Step 5: Install Required Libraries
 
-1. Push this project to a GitHub repository.
-2. In Vercel, import the repository. Set **Root Directory** to `frontend`, framework preset to **Vite**, build command to `npm run build`, and output directory to `dist`. Deploy once to reserve/get your production Vercel URL; the API won't work until the next step.
-3. In Render, choose **New → Blueprint**, connect the same repository, and deploy `render.yaml`. Confirm the service plan is **Free**. When prompted, enter your Groq API key and the Vercel production origin (scheme and host only) for `GROQ_API_KEY` and `CORS_ORIGINS`, for example `https://your-app.vercel.app`.
-4. Copy the Render service URL, for example `https://automl-api.onrender.com`. In Vercel **Project Settings → Environment Variables**, add `VITE_API_URL` with this URL (no trailing slash), then redeploy the frontend.
-5. Open the Vercel site, upload a small CSV, and try the analysis and prediction pages while the Render service is awake. Free Render storage is temporary, so uploaded files, model artifacts, and chat history can disappear when the service spins down or restarts. The backend health endpoint is `https://your-render-service.onrender.com/health`.
+```bash
+pip install -r requirements.txt
+```
 
-Use the exact Vercel production domain in `CORS_ORIGINS`; if you use a Vercel preview deployment, add that preview URL there too. Keep `GROQ_API_KEY` only in Render's environment settings, never in Vercel or a committed `.env` file. Vercel's `VITE_` variables are included in the browser build, so `VITE_API_URL` should contain only the public API URL, never a secret. Render Blueprint secret values declared with `sync: false` are entered through its dashboard. Free web services can take about a minute to wake after idling for 15 minutes, and their filesystem is cleared when they spin down, restart, or redeploy.
+### Step 6: Run the Project
 
-This project currently has no account login or authentication. The deployed site and API are public, so avoid uploading private or sensitive datasets until authentication and access controls are added.
+Use the appropriate application entry point configured in the repository.
 
-## Deploy with Docker Compose
+## 💻 Project Links
 
-The included deployment serves the built React app with Nginx and proxies `/api` requests to FastAPI. SQLite, uploaded datasets, dataset versions, and trained models are persisted together in the `automl-data` Docker volume mounted at `/data`.
+| Resource | Link |
+|---|---|
+| 🌐 Live Application | [Visit Project](https://auto-ml-llm-framework.vercel.app/) |
+| 👩‍💻 GitHub Profile | [View GitHub](https://github.com/shivasumedha) |
+| 📂 Project Repository | [View Repository](https://github.com/shivasumedha/AutoML-LLM-Framework) |
 
-1. Install Docker Engine with the Compose plugin (or Docker Desktop).
-2. Copy `.env.example` to `.env` and set `GROQ_API_KEY` on the deployment host. Keep `.env` private.
-3. From the project root, run:
+## 🌍 Real-World Applications
 
-   ```sh
-   docker compose up --build -d
-   docker compose logs -f
-   ```
+- HR analytics and workforce management.
+- Employee attrition prediction.
+- Data-driven business decisions.
+- Automated machine learning experimentation.
+- Classification-based prediction systems.
+- Simplification of machine learning workflows.
 
-4. Open `http://127.0.0.1:8080` (or the port set by `APP_PORT`).
+## 🔮 Future Enhancements
 
-The web port is bound to localhost by default, and FastAPI is not published directly. For an internet-facing deployment, put a TLS reverse proxy with authentication in front of this app and proxy to `127.0.0.1:8080`; the app itself does not provide user login. On managed container platforms, mount a persistent disk at `/data` and configure the platform's ingress to route web traffic to the frontend container. Do not rely on a container's temporary filesystem for the SQLite database or uploaded data.
+- Integration of multiple machine learning algorithms.
+- LLM-powered model explanations.
+- Automated feature engineering.
+- Hyperparameter optimization.
+- Advanced model comparison.
+- Interactive data visualization.
+- Support for multiple datasets.
+- Improved model deployment and monitoring.
 
-To stop the services while keeping data, run `docker compose down`. The named volume remains and is reused next time you start the stack.
+## 👩‍💻 Developer
+
+**Chigili Shiva Sumedha**
+
+AI/ML Engineer | Python Developer
+
+- GitHub: [shivasumedha](https://github.com/shivasumedha)
+- Live Project: [AutoML-LLM-Framework](https://auto-ml-llm-framework.vercel.app/)
+
+## ⭐ Support
+
+If you find this project interesting, consider giving the repository a ⭐ on GitHub.
+
+---
+
+<p align="center">
+  <b>Built with ❤️ using Python and Machine Learning</b>
+</p>
+
+<p align="center">
+  🚀 <a href="https://auto-ml-llm-framework.vercel.app/"><b>Visit Live Project</b></a>
+</p>
