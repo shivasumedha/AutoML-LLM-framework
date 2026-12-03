@@ -216,3 +216,8 @@ If you find this project interesting, consider giving the repository a ⭐ on Gi
 <p align="center">
   🚀 <a href="https://auto-ml-llm-framework.vercel.app/"><b>Visit Live Project</b></a>
 </p>
+<h2>SCREEN SHOTS</h2>
+<img width="1897" height="971" alt="image" src="https://github.com/user-attachments/assets/e430351c-d540-486f-951c-fab7189d726b" />
+<img width="1855" height="963" alt="image" src="https://github.com/user-attachments/assets/65694941-0c58-44bc-bb73-6f53683f4cf5" />
+
+
